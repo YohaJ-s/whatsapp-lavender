@@ -1,0 +1,469 @@
+/* ==========================================================================
+   1. Paleta e ajustes rápidos
+      Altere apenas este bloco para personalizar cores, matiz ou folga inferior.
+   ========================================================================== */
+:root {
+  --lv-bg-deep: #0e0d12;
+  --lv-bg-base: #121216;
+  --lv-bg-header: #16141d;
+  --lv-bg-elevated: #1c1a24;
+  --lv-bg-incoming: #1c1b22;
+  --lv-bg-incoming-deep: #17161c;
+  --lv-bg-hover: #1e1b29;
+  --lv-bg-active: #272236;
+  --lv-bg-chip-active: #3a2b5c;
+
+  --lv-border: #23202e;
+  --lv-border-strong: #2d283b;
+
+  --lv-text: #eae6f2;
+  --lv-text-strong: #f5f3fa;
+  --lv-text-chip: #f3e8ff;
+  --lv-text-muted: #a8a2b8;
+
+  --lv-accent: #a78bfa;
+  --lv-accent-strong: #8b5cf6;
+  --lv-accent-soft: #c4b5fd;
+  --lv-scrollbar-thumb: #4c3f70;
+
+  /* Ajuste fino da rotação verde -> lavanda nos balões enviados e ilustrações */
+  --lv-hue-shift: 105deg;
+  --lv-hue-revert: -105deg;
+  --lv-saturate: 0.85;
+  --lv-saturate-revert: 1.18;
+
+  /* Folga inferior da barra "Digite uma mensagem" */
+  --lv-footer-gap: 10px;
+}
+
+/* ==========================================================================
+   2. Layout responsivo em tela cheia (corrige corte do rodapé)
+   ========================================================================== */
+html,
+body,
+#app {
+  width: 100% !important;
+  max-width: 100vw !important;
+  height: 100% !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+#app > div,
+#app > div > [class*="app-wrapper"],
+#app > div > [class*="app-wrapper"] > div[tabindex],
+#app > div > div[tabindex] {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-sizing: border-box !important;
+}
+
+#side,
+#pane-side,
+#main,
+#main .copyable-area {
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  box-sizing: border-box !important;
+}
+
+#main {
+  overflow: hidden !important;
+}
+
+#main footer {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-bottom: 0 !important;
+  padding-bottom: var(--lv-footer-gap) !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+  bottom: 0 !important;
+  z-index: 2 !important;
+}
+
+#main footer > div,
+#main footer .copyable-area {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* ==========================================================================
+   3. Tokens de cor (WDS atuais + variáveis legadas + verdes mapeados)
+      --outgoing-background permanece sem override para não somar ao hue-rotate.
+   ========================================================================== */
+:root,
+html,
+body,
+body.dark,
+body.web {
+  --background-default: var(--lv-bg-base) !important;
+  --background-default-hover: var(--lv-bg-hover) !important;
+  --background-default-active: var(--lv-bg-active) !important;
+  --panel-header-background: var(--lv-bg-header) !important;
+  --panel-background: var(--lv-bg-base) !important;
+  --panel-background-deep: var(--lv-bg-deep) !important;
+  --panel-background-deeper: var(--lv-bg-deep) !important;
+  --panel-background-hover: var(--lv-bg-hover) !important;
+  --search-container-background: var(--lv-bg-base) !important;
+  --search-input-background: var(--lv-bg-hover) !important;
+  --compose-input-background: var(--lv-bg-hover) !important;
+  --compose-panel-background: var(--lv-bg-header) !important;
+  --conversation-panel-background: var(--lv-bg-deep) !important;
+  --drawer-background: var(--lv-bg-base) !important;
+  --drawer-section-background: var(--lv-bg-header) !important;
+  --dropdown-background: var(--lv-bg-elevated) !important;
+  --dropdown-background-hover: var(--lv-bg-active) !important;
+  --incoming-background: var(--lv-bg-incoming) !important;
+  --incoming-background-deeper: var(--lv-bg-incoming-deep) !important;
+  --startup-background: var(--lv-bg-deep) !important;
+  --border-list: var(--lv-border) !important;
+  --border-panel: var(--lv-border) !important;
+  --border-strong: var(--lv-border-strong) !important;
+  --primary: var(--lv-text) !important;
+  --primary-strong: var(--lv-text-strong) !important;
+  --secondary: var(--lv-text-muted) !important;
+  --message-primary: var(--lv-text) !important;
+  --link: var(--lv-accent-soft) !important;
+  --mention-at-symbol: var(--lv-accent) !important;
+  --teal: var(--lv-accent) !important;
+  --teal-light: var(--lv-accent-soft) !important;
+  --teal-lighter: var(--lv-accent-strong) !important;
+  --typing: var(--lv-accent-soft) !important;
+  --button-primary-background: var(--lv-accent-strong) !important;
+  --button-primary-background-hover: var(--lv-accent) !important;
+  --button-secondary: var(--lv-accent-soft) !important;
+  --button-secondary-hover: var(--lv-accent) !important;
+  --unread-marker-background: var(--lv-accent) !important;
+  --unread-marker-text: var(--lv-bg-deep) !important;
+  --unread-timestamp: var(--lv-accent-soft) !important;
+  --icon-ack: var(--lv-accent-soft) !important;
+  --audio-control-incoming: var(--lv-accent-soft) !important;
+  --audio-control-outgoing: var(--lv-accent-soft) !important;
+  --audio-progress-incoming: var(--lv-accent) !important;
+  --audio-progress-played-incoming: var(--lv-accent-strong) !important;
+  --audio-track-incoming: var(--lv-border-strong) !important;
+
+  /* Banners de aviso (butterbar) */
+  --butterbar-default-background: var(--lv-bg-chip-active) !important;
+  --butterbar-background: var(--lv-bg-chip-active) !important;
+  --butterbar-primary: var(--lv-text-strong) !important;
+  --butterbar-secondary: var(--lv-text) !important;
+  --butterbar-icon: var(--lv-accent-soft) !important;
+  --butterbar-green-background: var(--lv-bg-chip-active) !important;
+  --butterbar-green-icon: var(--lv-accent-soft) !important;
+
+  /* Tokens WDS */
+  --WDS-app-wash: var(--lv-bg-deep) !important;
+  --WDS-surface-default: var(--lv-bg-base) !important;
+  --WDS-surface-elevated-default: var(--lv-bg-elevated) !important;
+  --WDS-content-default: var(--lv-text) !important;
+  --WDS-content-accent: var(--lv-accent-soft) !important;
+  --WDS-accent: var(--lv-accent) !important;
+  --WDS-accent-base: var(--lv-accent-strong) !important;
+  --WDS-accent-emphasis: var(--lv-accent-strong) !important;
+  --WDS-persistent-activity-indicator: var(--lv-accent-strong) !important;
+  --WDS-systems-badge-background: var(--lv-accent-strong) !important;
+  --WDS-systems-badge-background-positive: var(--lv-accent-strong) !important;
+  --WDS-systems-bubble-surface-system-positive: var(--lv-bg-chip-active) !important;
+
+  /* Variáveis verdes mapeadas no Console */
+  --WDS-green-500: var(--lv-accent-strong) !important;
+  --WDS-green-400: var(--lv-accent) !important;
+  --WDS-components-profile-photo-content-green: var(--lv-accent) !important;
+  --icon-high-emphasis: var(--lv-accent-soft) !important;
+  --icon-primary: var(--lv-accent-soft) !important;
+  --status-ring-unread: var(--lv-accent) !important;
+  --sender-superpower-title: var(--lv-accent-soft) !important;
+  --badge-pending: var(--lv-accent-strong) !important;
+  --app-background-stripe: var(--lv-accent-strong) !important;
+  --x4nsuzh: var(--lv-accent-strong) !important;
+  --x2lt7i2: var(--lv-accent) !important;
+  --xf1b4ic: var(--lv-accent-soft) !important;
+}
+
+/* ==========================================================================
+   4. Painéis principais
+   ========================================================================== */
+body,
+#side,
+#pane-side,
+[data-testid="chatlist-header"],
+#main > header,
+#main footer {
+  background-color: var(--lv-bg-base) !important;
+  color: var(--lv-text) !important;
+}
+
+#main {
+  background-color: var(--lv-bg-deep) !important;
+}
+
+[data-icon="new-chat-outline"],
+[data-testid="new-chat-outline"] {
+  color: var(--lv-accent-soft) !important;
+}
+
+/* ==========================================================================
+   5. Filtros de conversa ("Tudo", "Não lidas", abas ativas e hover)
+   ========================================================================== */
+#all-filter[aria-pressed="true"],
+[data-testid="chat_list_filters_row"] button[aria-pressed="true"],
+[data-testid="filter-button"] button[aria-pressed="true"],
+[data-testid="chat_list_filters_row"] [role="tab"][aria-selected="true"] {
+  background-color: var(--lv-bg-chip-active) !important;
+  border-color: var(--lv-accent) !important;
+  color: var(--lv-text-chip) !important;
+}
+
+#all-filter[aria-pressed="true"] *,
+[data-testid="chat_list_filters_row"] button[aria-pressed="true"] *,
+[data-testid="filter-button"] button[aria-pressed="true"] *,
+[data-testid="chat_list_filters_row"] [role="tab"][aria-selected="true"] * {
+  color: var(--lv-text-chip) !important;
+  background-color: transparent !important;
+}
+
+#all-filter[aria-pressed="true"] svg,
+[data-testid="chat_list_filters_row"] button[aria-pressed="true"] svg,
+[data-testid="filter-button"] button[aria-pressed="true"] svg {
+  fill: var(--lv-text-chip) !important;
+}
+
+#all-filter[aria-pressed="false"]:hover,
+[data-testid="chat_list_filters_row"] button[aria-pressed="false"]:hover,
+[data-testid="filter-button"] button[aria-pressed="false"]:hover {
+  background-color: var(--lv-bg-hover) !important;
+  color: var(--lv-text) !important;
+}
+
+/* ==========================================================================
+   6. Contadores de não lidas na lista de conversas e "digitando..."
+   ========================================================================== */
+[data-testid="icon-unread-count"],
+[data-testid*="unread-count"],
+span[aria-label*="mensagem não lida" i],
+span[aria-label*="mensagens não lidas" i],
+span[aria-label*="unread message" i],
+span[aria-label*="unread chat" i] {
+  background-color: var(--lv-accent-strong) !important;
+  color: var(--lv-bg-deep) !important;
+}
+
+[data-testid="icon-unread-count"] *,
+[data-testid*="unread-count"] *,
+span[aria-label*="mensagem não lida" i] *,
+span[aria-label*="mensagens não lidas" i] *,
+span[aria-label*="unread message" i] *,
+span[aria-label*="unread chat" i] * {
+  color: var(--lv-bg-deep) !important;
+}
+
+span[title*="digitando" i],
+span[title*="typing" i] {
+  color: var(--lv-accent-soft) !important;
+}
+
+/* ==========================================================================
+   7. Menções (@Bruga, @Adry, @gemini) e links
+   ========================================================================== */
+a,
+.selectable-text a,
+[data-testid="mention"],
+[data-testid="mention"] *,
+span.matched-mention,
+span.matched-mention *,
+span[data-mention-jid],
+span[data-plain-text^="@"],
+span[data-plain-text^="@"] * {
+  color: var(--lv-accent-soft) !important;
+}
+
+/* ==========================================================================
+   8. Mensagens enviadas (balões, cauda SVG, áudio e ticks)
+      Compatível com PT-BR e EN na estrutura atual (data-testid="conv-msg-...").
+   ========================================================================== */
+div[data-testid^="conv-msg-"]:is(
+  :has(span[aria-label="Você:"]),
+  :has(span[aria-label="You:"]),
+  :has([data-icon="tail-out"]),
+  :has([data-icon="msg-check"]),
+  :has([data-icon="msg-dblcheck"]),
+  :has([data-icon="msg-time"]),
+  :has([data-testid="msg-check"]),
+  :has([data-testid="msg-dblcheck"]),
+  :has([data-testid="msg-time"]),
+  :has(span[aria-label="Enviada"]),
+  :has(span[aria-label=" Enviada "]),
+  :has(span[aria-label="Entregue"]),
+  :has(span[aria-label=" Entregue "]),
+  :has(span[aria-label="Lida"]),
+  :has(span[aria-label=" Lida "]),
+  :has(span[aria-label="Reproduzida"]),
+  :has(span[aria-label=" Reproduzida "]),
+  :has(span[aria-label="Pendente"]),
+  :has(span[aria-label=" Pendente "]),
+  :has(span[aria-label="Sent"]),
+  :has(span[aria-label=" Sent "]),
+  :has(span[aria-label="Delivered"]),
+  :has(span[aria-label=" Delivered "]),
+  :has(span[aria-label="Read"]),
+  :has(span[aria-label=" Read "]),
+  :has(span[aria-label="Played"]),
+  :has(span[aria-label=" Played "]),
+  :has(span[aria-label="Pending"]),
+  :has(span[aria-label=" Pending "])
+),
+.message-out:not(div[data-testid^="conv-msg-"] .message-out) {
+  filter: hue-rotate(var(--lv-hue-shift)) saturate(var(--lv-saturate)) !important;
+}
+
+/* Preserva cores de fotos/vídeos/links, mas NÃO desfaz o roxo do canvas de áudio */
+div[data-testid^="conv-msg-"]:is(
+  :has(span[aria-label="Você:"]),
+  :has(span[aria-label="You:"]),
+  :has([data-icon="tail-out"]),
+  :has([data-icon="msg-check"]),
+  :has([data-icon="msg-dblcheck"]),
+  :has([data-icon="msg-time"]),
+  :has([data-testid="msg-check"]),
+  :has([data-testid="msg-dblcheck"]),
+  :has([data-testid="msg-time"]),
+  :has(span[aria-label="Enviada"]),
+  :has(span[aria-label=" Enviada "]),
+  :has(span[aria-label="Entregue"]),
+  :has(span[aria-label=" Entregue "]),
+  :has(span[aria-label="Lida"]),
+  :has(span[aria-label=" Lida "]),
+  :has(span[aria-label="Reproduzida"]),
+  :has(span[aria-label=" Reproduzida "]),
+  :has(span[aria-label="Pendente"]),
+  :has(span[aria-label=" Pendente "]),
+  :has(span[aria-label="Sent"]),
+  :has(span[aria-label=" Sent "]),
+  :has(span[aria-label="Delivered"]),
+  :has(span[aria-label=" Delivered "]),
+  :has(span[aria-label="Read"]),
+  :has(span[aria-label=" Read "]),
+  :has(span[aria-label="Played"]),
+  :has(span[aria-label=" Played "]),
+  :has(span[aria-label="Pending"]),
+  :has(span[aria-label=" Pending "])
+) :is(img, video, a),
+.message-out :is(img, video, a) {
+  filter: hue-rotate(var(--lv-hue-revert)) saturate(var(--lv-saturate-revert)) !important;
+}
+
+/* Garante que a onda sonora do áudio não sofra inversão */
+[role="slider"][aria-label*="voz" i] canvas,
+[role="slider"][aria-label*="voice" i] canvas {
+  filter: none !important;
+}
+
+/* Evita dupla inversão em imagens/vídeos dentro de links */
+div[data-testid^="conv-msg-"] a :is(img, video, canvas),
+.message-out a :is(img, video, canvas) {
+  filter: none !important;
+}
+
+/* Ticks de confirmação em lavanda */
+div[data-testid^="conv-msg-"] :is([data-icon="msg-dblcheck"], [data-icon="msg-check"], [data-testid="msg-dblcheck"], [data-testid="msg-check"]) svg,
+.message-out :is([data-icon="msg-dblcheck"], [data-icon="msg-check"], [data-testid="msg-dblcheck"], [data-testid="msg-check"]) svg {
+  color: var(--lv-accent-soft) !important;
+  fill: var(--lv-accent-soft) !important;
+  filter: hue-rotate(var(--lv-hue-revert)) saturate(var(--lv-saturate-revert)) !important;
+}
+
+/* ==========================================================================
+   9. Reprodutor de áudios (onda sonora, barra de progresso e bolinha)
+   ========================================================================== */
+[data-testid="audio-player"] input[type="range"],
+input[type="range"][aria-label*="áudio" i],
+input[type="range"][aria-label*="audio" i] {
+  accent-color: var(--lv-accent) !important;
+}
+
+[data-testid="audio-player"] [data-testid*="progress"],
+[data-testid="audio-player"] [role="progressbar"],
+[data-testid="audio-play"] svg,
+[data-testid="audio-pause"] svg {
+  filter: hue-rotate(var(--lv-hue-shift)) saturate(var(--lv-saturate)) !important;
+}
+
+/* ==========================================================================
+   10. Selo da barra lateral, banners, links/botões verdes (#21c063 / #103529)
+   ========================================================================== */
+
+/* Bolinha de notificação ("1") no ícone Conversas — remove a borda branca */
+html body [data-testid="navbar-primary-section"] button[data-navbar-item="true"] span.xyp3urf,
+html body span.x6s0dn4.x3nfvp2.xl56j7k.xyp3urf.x15kz4h8.x4tra6z {
+  background: var(--lv-accent-strong) !important;
+  background-color: var(--lv-accent-strong) !important;
+  color: var(--lv-text-strong) !important;
+  border-color: var(--lv-bg-header) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Banner de sincronização + botão "Acessar a aba Ligações" */
+.x1abdmlv.xdx6fka.xvtqlqk {
+  background-color: var(--lv-bg-chip-active) !important;
+  border-color: var(--lv-border-strong) !important;
+}
+
+.x1abdmlv.xdx6fka.xvtqlqk,
+.x1abdmlv.xdx6fka.xvtqlqk * {
+  color: var(--lv-text-chip) !important;
+}
+
+.x1abdmlv.xdx6fka.xvtqlqk svg {
+  color: var(--lv-accent-soft) !important;
+  fill: var(--lv-accent-soft) !important;
+}
+
+/* Botões de texto verde #21c063 ("Ativar", "criptografia de ponta a ponta", etc.) */
+button.x10k3xfg.xrys4gj,
+button.x10k3xfg.xrys4gj * {
+  color: var(--lv-accent-soft) !important;
+}
+
+/* Ilustração do card "As ligações de voz e vídeo..." (ignora ícones de botões como Meta AI) */
+div:has(button.x1abdmlv.xdx6fka.xvtqlqk) svg:not(button svg):not([role="button"] svg) {
+  filter: hue-rotate(var(--lv-hue-shift)) saturate(var(--lv-saturate)) !important;
+}
+
+/* ==========================================================================
+   11. Barra de rolagem (Firefox e Chromium/QtWebEngine)
+   ========================================================================== */
+* {
+  scrollbar-color: var(--lv-scrollbar-thumb) var(--lv-bg-base) !important;
+}
+
+::-webkit-scrollbar {
+  width: 6px !important;
+  height: 6px !important;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--lv-bg-base) !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--lv-scrollbar-thumb) !important;
+  border-radius: 3px !important;
+}
