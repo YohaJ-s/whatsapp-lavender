@@ -114,6 +114,7 @@ html,
 body,
 body.dark,
 body.web {
+  color-scheme: dark !important;
   --background-default: var(--lv-bg-base) !important;
   --background-default-hover: var(--lv-bg-hover) !important;
   --background-default-active: var(--lv-bg-active) !important;

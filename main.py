@@ -1,39 +1,85 @@
-from PyQt6.QtGui import QGuiApplication
-import time
+import os
 from pathlib import Path
+
+os.environ.setdefault("QT_API", "pyqt6")
+os.environ.setdefault(
+    "QTWEBENGINE_CHROMIUM_FLAGS",
+    "--disable-blink-features=AutomationControlled",
+)
+
 import webview
+from PyQt6.QtGui import QGuiApplication
 
-app_name = "Whatsapp Lavender"
-target_url = "https://web.whatsapp.com/"
-theme_file = Path(__file__).parent / "lavender.css"
+WHATSAPP_URL = "https://web.whatsapp.com/"
+APP_ID = "whatsapp-lavender"
 
-firefox_user_agent = (
-    "Mozilla/5.0 (X11; Linux x86_64; rv:134.0) "
-    "Gecko/20100101 Firefox/134.0"
+USER_AGENT = (
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
 
-def apply_theme():
-    time.sleep(2)
-    if not theme_file.exists():
-        print(f"Theme file not found: {theme_file}")
-        return
-    
-    css_code = theme_file.read_text(encoding="utf-8")
-    window.load_css(css_code)
-    print("Dark Lavender theme applied!")
-    
-window = webview.create_window(
-    title=app_name, 
-    url=target_url, 
-    width=1200, 
-    height=800
-)
+BASE_DIR = Path(__file__).resolve().parent
+CSS_PATH = BASE_DIR / "lavender.css"
+ICON_PATH = BASE_DIR / "icon.png"
 
-window.events.loaded += apply_theme
-
-QGuiApplication.setDesktopFileName("whatsapp-lavender")
-webview.start(
-    user_agent=firefox_user_agent,
-    private_mode=False,
-    debug=False
+XDG_DATA_HOME = Path(
+    os.environ.get("XDG_DATA_HOME") or (Path.home() / ".local" / "share")
 )
+DATA_DIR = XDG_DATA_HOME / APP_ID
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def _apply_css_native(window: webview.Window, css_text: str) -> bool:
+    """Tenta aplicar CSS usando API nativa do pywebview sem JS/eval."""
+    load_css = getattr(window, "load_css", None)
+    if callable(load_css):
+        try:
+            load_css(css_text)
+            return True
+        except Exception as exc:
+            print(f"[whatsapp-lavender] aviso ao aplicar CSS via load_css: {exc}")
+    return False
+
+
+def main() -> None:
+    window = webview.create_window(
+        title="WhatsApp Lavender",
+        url=WHATSAPP_URL,
+        width=1200,
+        height=800,
+        min_size=(800, 600),
+        background_color="#0e0d12",
+    )
+
+    def on_loaded() -> None:
+        if not CSS_PATH.is_file():
+            print(f"[whatsapp-lavender] CSS nao encontrado em: {CSS_PATH}")
+            return
+
+        css_text = CSS_PATH.read_text(encoding="utf-8")
+        applied = _apply_css_native(window, css_text)
+        if not applied:
+            print(
+                "[whatsapp-lavender] load_css indisponivel neste backend; "
+                "CSS nao injetado para evitar bloqueio de CSP."
+            )
+
+    window.events.loaded += on_loaded
+
+    QGuiApplication.setDesktopFileName(APP_ID)
+
+    start_kwargs = {
+        "gui": "qt",
+        "private_mode": False,
+        "storage_path": str(DATA_DIR),
+        "icon": str(ICON_PATH) if ICON_PATH.is_file() else None,
+    }
+
+    try:
+        webview.start(user_agent=USER_AGENT, **start_kwargs)
+    except TypeError:
+        webview.start(**start_kwargs)
+
+
+if __name__ == "__main__":
+    main()
