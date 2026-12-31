@@ -1,3 +1,4 @@
+from PyQt6.QtGui import QGuiApplication
 import time
 from pathlib import Path
 import webview
@@ -30,6 +31,7 @@ window = webview.create_window(
 
 window.events.loaded += apply_theme
 
+QGuiApplication.setDesktopFileName("whatsapp-lavender")
 webview.start(
     user_agent=firefox_user_agent,
     private_mode=False,

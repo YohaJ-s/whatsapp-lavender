@@ -24,13 +24,15 @@
   --lv-accent: #a78bfa;
   --lv-accent-strong: #8b5cf6;
   --lv-accent-soft: #c4b5fd;
+  --lv-ack-read: #b4a7ff;          /* Lavanda frio para confirmação de leitura (sem rosa) */
+  --lv-illustration-light: #e9e3ff; /* Substitui #e6ffda em ilustrações SVG */
   --lv-scrollbar-thumb: #4c3f70;
 
-  /* Ajuste fino da rotação verde -> lavanda nos balões enviados e ilustrações */
-  --lv-hue-shift: 105deg;
-  --lv-hue-revert: -105deg;
-  --lv-saturate: 0.85;
-  --lv-saturate-revert: 1.18;
+  /* Rotação verde -> lavanda frio (95deg evita puxar para magenta/rosa) */
+  --lv-hue-shift: 95deg;
+  --lv-hue-revert: -95deg;
+  --lv-saturate: 0.78;
+  --lv-saturate-revert: 1.28;
 
   /* Folga inferior da barra "Digite uma mensagem" */
   --lv-footer-gap: 10px;
@@ -104,7 +106,7 @@ body,
 }
 
 /* ==========================================================================
-   3. Tokens de cor (WDS atuais + variáveis legadas + verdes mapeados)
+   3. Tokens de cor (WDS atuais + variáveis legadas + verdes/ticks mapeados)
       --outgoing-background permanece sem override para não somar ao hue-rotate.
    ========================================================================== */
 :root,
@@ -152,12 +154,17 @@ body.web {
   --unread-marker-background: var(--lv-accent) !important;
   --unread-marker-text: var(--lv-bg-deep) !important;
   --unread-timestamp: var(--lv-accent-soft) !important;
-  --icon-ack: var(--lv-accent-soft) !important;
   --audio-control-incoming: var(--lv-accent-soft) !important;
   --audio-control-outgoing: var(--lv-accent-soft) !important;
   --audio-progress-incoming: var(--lv-accent) !important;
   --audio-progress-played-incoming: var(--lv-accent-strong) !important;
   --audio-track-incoming: var(--lv-border-strong) !important;
+
+  /* Confirmação de leitura (remove azul que virava rosa no hue-rotate) */
+  --icon-ack: var(--lv-ack-read) !important;
+  --status-ack: var(--lv-ack-read) !important;
+  --icon-read: var(--lv-ack-read) !important;
+  --WDS-content-read-receipt: var(--lv-ack-read) !important;
 
   /* Banners de aviso (butterbar) */
   --butterbar-default-background: var(--lv-bg-chip-active) !important;
@@ -183,8 +190,10 @@ body.web {
   --WDS-systems-bubble-surface-system-positive: var(--lv-bg-chip-active) !important;
 
   /* Variáveis verdes mapeadas no Console */
-  --WDS-green-500: var(--lv-accent-strong) !important;
+  --WDS-green-300: var(--lv-accent-soft) !important;
   --WDS-green-400: var(--lv-accent) !important;
+  --WDS-green-500: var(--lv-accent-strong) !important;
+  --WDS-green-600: var(--lv-bg-chip-active) !important;
   --WDS-components-profile-photo-content-green: var(--lv-accent) !important;
   --icon-high-emphasis: var(--lv-accent-soft) !important;
   --icon-primary: var(--lv-accent-soft) !important;
@@ -280,7 +289,7 @@ span[title*="typing" i] {
 }
 
 /* ==========================================================================
-   7. Menções (@Bruga, @Adry, @gemini) e links
+   7. Menções (@usuario) e links
    ========================================================================== */
 a,
 .selectable-text a,
@@ -295,7 +304,7 @@ span[data-plain-text^="@"] * {
 }
 
 /* ==========================================================================
-   8. Mensagens enviadas (balões, cauda SVG, áudio e ticks)
+   8. Mensagens enviadas (balões, cauda SVG e ticks sem tons de rosa)
       Compatível com PT-BR e EN na estrutura atual (data-testid="conv-msg-...").
    ========================================================================== */
 div[data-testid^="conv-msg-"]:is(
@@ -381,12 +390,84 @@ div[data-testid^="conv-msg-"] a :is(img, video, canvas),
   filter: none !important;
 }
 
-/* Ticks de confirmação em lavanda */
-div[data-testid^="conv-msg-"] :is([data-icon="msg-dblcheck"], [data-icon="msg-check"], [data-testid="msg-dblcheck"], [data-testid="msg-check"]) svg,
-.message-out :is([data-icon="msg-dblcheck"], [data-icon="msg-check"], [data-testid="msg-dblcheck"], [data-testid="msg-check"]) svg {
-  color: var(--lv-accent-soft) !important;
-  fill: var(--lv-accent-soft) !important;
+/* Reverte o filtro do balão APENAS nos SVGs de status (evita qualquer tom rosa) */
+:is(div[data-testid^="conv-msg-"], .message-out) :is(
+  [data-icon*="check"],
+  [data-testid*="check"],
+  span[aria-label*="Enviada" i],
+  span[aria-label*="Entregue" i],
+  span[aria-label*="Lida" i],
+  span[aria-label*="Reproduzida" i],
+  span[aria-label*="Sent" i],
+  span[aria-label*="Delivered" i],
+  span[aria-label*="Read" i],
+  span[aria-label*="Played" i]
+) svg,
+:is(div[data-testid^="conv-msg-"], .message-out) svg:has(path[fill="#53bdeb" i]) {
   filter: hue-rotate(var(--lv-hue-revert)) saturate(var(--lv-saturate-revert)) !important;
+}
+
+/* Ticks de enviada/entregue em cinza-lavanda discreto */
+:is(
+  [data-icon="msg-check"],
+  [data-icon="msg-dblcheck"],
+  [data-icon="status-check"],
+  [data-icon="status-dblcheck"],
+  [data-testid="msg-check"],
+  [data-testid="msg-dblcheck"],
+  span[aria-label*="Enviada" i],
+  span[aria-label*="Entregue" i],
+  span[aria-label*="Sent" i],
+  span[aria-label*="Delivered" i]
+) svg {
+  color: var(--lv-text-muted) !important;
+}
+
+:is(
+  [data-icon="msg-check"],
+  [data-icon="msg-dblcheck"],
+  [data-icon="status-check"],
+  [data-icon="status-dblcheck"],
+  [data-testid="msg-check"],
+  [data-testid="msg-dblcheck"],
+  span[aria-label*="Enviada" i],
+  span[aria-label*="Entregue" i],
+  span[aria-label*="Sent" i],
+  span[aria-label*="Delivered" i]
+) svg path:not([fill="none"]) {
+  fill: var(--lv-text-muted) !important;
+}
+
+/* Ticks de confirmação de leitura/reprodução em lavanda frio (substitui azul/rosa) */
+:is(
+  [data-icon="msg-dblcheck-ack"],
+  [data-icon="status-dblcheck-ack"],
+  [data-testid="msg-dblcheck-ack"],
+  [data-testid="status-dblcheck-ack"],
+  span[aria-label*="Lida" i],
+  span[aria-label*="Reproduzida" i],
+  span[aria-label*="Read" i],
+  span[aria-label*="Played" i]
+) svg {
+  color: var(--lv-ack-read) !important;
+}
+
+:is(
+  [data-icon="msg-dblcheck-ack"],
+  [data-icon="status-dblcheck-ack"],
+  [data-testid="msg-dblcheck-ack"],
+  [data-testid="status-dblcheck-ack"],
+  span[aria-label*="Lida" i],
+  span[aria-label*="Reproduzida" i],
+  span[aria-label*="Read" i],
+  span[aria-label*="Played" i]
+) svg path:not([fill="none"]),
+svg path[fill="#53bdeb" i] {
+  fill: var(--lv-ack-read) !important;
+}
+
+svg path[stroke="#53bdeb" i] {
+  stroke: var(--lv-ack-read) !important;
 }
 
 /* ==========================================================================
@@ -406,10 +487,10 @@ input[type="range"][aria-label*="audio" i] {
 }
 
 /* ==========================================================================
-   10. Selo da barra lateral, banners, links/botões verdes (#21c063 / #103529)
+   10. Abas secundárias: Canais, Status, Ligações, Comunidades e Grupos
    ========================================================================== */
 
-/* Bolinha de notificação ("1") no ícone Conversas — remove a borda branca */
+/* Bolinha de notificação na barra lateral (remove a borda branca) */
 html body [data-testid="navbar-primary-section"] button[data-navbar-item="true"] span.xyp3urf,
 html body span.x6s0dn4.x3nfvp2.xl56j7k.xyp3urf.x15kz4h8.x4tra6z {
   background: var(--lv-accent-strong) !important;
@@ -442,9 +523,73 @@ button.x10k3xfg.xrys4gj * {
   color: var(--lv-accent-soft) !important;
 }
 
-/* Ilustração do card "As ligações de voz e vídeo..." (ignora ícones de botões como Meta AI) */
+/* Classe atômica global #21c063:
+   "Descobrir mais", "Criar canal", "Ver todos", "OCULTAR", "Mostrar tudo" */
+html body .xo1mcw5,
+button.xnj1f2r.x2uibgs.xkveyfu.xo1mcw5,
+button.xnj1f2r.x2uibgs.xkveyfu.xo1mcw5 * {
+  color: var(--lv-accent-soft) !important;
+}
+
+html body .xo1mcw5 svg,
+html body .xo1mcw5 svg path:not([fill="none"]),
+button.xnj1f2r.x2uibgs.xkveyfu.xo1mcw5 svg,
+button.xnj1f2r.x2uibgs.xkveyfu.xo1mcw5 svg path:not([fill="none"]) {
+  color: var(--lv-accent-soft) !important;
+  fill: var(--lv-accent-soft) !important;
+}
+
+/* Anéis de Status não lidos (preserva os já vistos em cinza: .x1xwosuo.x18cpw0e) */
+html body svg circle.xc92gef.x1r8hjv8,
+html body .xo1mcw5 circle:not([stroke="none"]),
+svg circle[stroke="#21c063" i],
+svg circle[stroke="#25d366" i],
+svg circle[stroke="#00a884" i],
+svg circle[stroke="rgb(33, 192, 99)" i],
+svg circle[stroke="rgb(37, 211, 102)" i],
+svg circle[style*="33, 192, 99"],
+svg circle[style*="37, 211, 102"],
+svg circle[style*="#21c063" i],
+svg circle[style*="#25d366" i] {
+  stroke: var(--lv-accent) !important;
+  color: var(--lv-accent) !important;
+}
+
+/* Selo "Admin do grupo" (fundo #103529 e texto #d9fdd3) */
+div.x1gxa6cn.xk4n5i7.xbrszos.xea3l6g.x18isctg.x2q3nzr {
+  background-color: var(--lv-bg-chip-active) !important;
+  color: var(--lv-text-chip) !important;
+}
+
+div.x1gxa6cn.xk4n5i7.xbrszos.xea3l6g.x18isctg.x2q3nzr * {
+  color: var(--lv-text-chip) !important;
+}
+
+/* Borda/sobreposição verde #21c063 no painel de grupos */
+div.x1whkhu0.x3emv5x.x1ydeqjr.xyg86qh.x1yg1uw6 {
+  border-color: var(--lv-accent) !important;
+}
+
+/* Ilustração do card "Ligações de voz e vídeo" (paths #25d366 e #e6ffda) */
 div:has(button.x1abdmlv.xdx6fka.xvtqlqk) svg:not(button svg):not([role="button"] svg) {
   filter: hue-rotate(var(--lv-hue-shift)) saturate(var(--lv-saturate)) !important;
+}
+
+svg path[fill="#25d366" i],
+svg path[fill="#21c063" i],
+svg path[fill="#00a884" i],
+svg path[fill="rgb(37, 211, 102)" i],
+svg path[style*="37, 211, 102"],
+svg path[style*="#25d366" i] {
+  fill: var(--lv-accent) !important;
+}
+
+svg path[fill="#e6ffda" i],
+svg path[fill="#d9fdd3" i],
+svg path[fill="rgb(230, 255, 218)" i],
+svg path[style*="230, 255, 218"],
+svg path[style*="#e6ffda" i] {
+  fill: var(--lv-illustration-light) !important;
 }
 
 /* ==========================================================================

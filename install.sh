@@ -26,14 +26,14 @@ cp "$APP_DIR/icon.png" "$ICON_DIR/whatsapp-lavender.png"
 
 cat > "$DESKTOP_DIR/whatsapp-lavender.desktop" <<EOF
 [Desktop Entry]
-Name=WhatsApp Lavender
+Name=whatsapp-lavender
 Comment=WhatsApp Web com tema Dark Lavender
 Exec=$APP_DIR/.venv/bin/python $APP_DIR/main.py
 Icon=$ICON_DIR/whatsapp-lavender.png
 Terminal=false
 Type=Application
 Categories=Network;InstantMessaging;
-StartupWMClass=Whatsapp Lavender
+StartupWMClass=whatsapp-lavender
 EOF
 
 update-desktop-database "$DESKTOP_DIR" 2>/dev/null || true
