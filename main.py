@@ -1,3 +1,4 @@
+import inspect
 import os
 from pathlib import Path
 
@@ -75,10 +76,10 @@ def main() -> None:
         "icon": str(ICON_PATH) if ICON_PATH.is_file() else None,
     }
 
-    try:
-        webview.start(user_agent=USER_AGENT, **start_kwargs)
-    except TypeError:
-        webview.start(**start_kwargs)
+    if "user_agent" in inspect.signature(webview.start).parameters:
+        start_kwargs["user_agent"] = USER_AGENT
+
+    webview.start(**start_kwargs)
 
 
 if __name__ == "__main__":

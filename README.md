@@ -54,4 +54,14 @@ Obs: Abra o terminal ou console local com acesso a internet, copie e cole os com
 rm -rf ~/.local/opt/whatsapp-lavender ~/.local/share/whatsapp-lavender ~/.local/share/applications/whatsapp-lavender.desktop ~/.local/share/icons/whatsapp-lavender.png
 ```
 
- * **Agradeço** e espero ter ajudado, se quiser e puder contribuir com o projeto entre em contato direto pelo GitHub.
+## Problemas Conhecidos (Whatsapp Web - Linux)
+
+Alguns comportamentos abaixo são limitações do próprio **WhatsApp Web** rodando em `QtWebEngine` (Chromium) no Linux e não do aplicativo:
+
+* **Figurinhas (*stickers*) não carregam:** no ínicio da sua sessão pacotes recém-carregados podem demorar a renderizar, abra a aba de figurinhas, as próximas enviadas após o login devem carregar normalmente.
+* **Recarregamentos espontâneos (*reloads*) e sessão:** o WhatsApp Web pode recarregar a página sozinho após inatividade ou atualizações internas do WebApp. Em sessões baseadas em `QtWebEngine`, isso pode exigir novamente scannear o QR Code ou limpar o cache local.
+* **Wayland vs. X11:** em ambientes Wayland, o `QtWebEngine` pode apresentar glitches gráficos ou problemas de renderização. Se isso ocorrer, pode forçar o ínicio da aplicação com X11: `QT_QPA_PLATFORM=xcb python main.py`.
+
+
+
+### **Agradeço** e espero ter ajudado, se quiser e puder contribuir com o projeto entre em contato direto pelo GitHub.
